@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>英雄联盟上路大百科 | 全英雄优缺点图鉴（含英雄头像）</title>
+    <meta name="description" content="完整收录所有上路英雄，战士/坦克/AP/射手全收录。每位英雄配有官方头像、优势劣势深度分析，助你称霸上路。">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0e1a 0%, #0f172a 100%);
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', 'Poppins', 'Roboto', sans-serif;
+            color: #e2e8f0;
+            line-height: 1.5;
+            padding: 2rem 1.5rem;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e293b;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #facc15;
+            border-radius: 10px;
+        }
+
+        .container {
+            max-width: 1500px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(250, 204, 21, 0.12);
+            backdrop-filter: blur(4px);
+            padding: 0.4rem 1.2rem;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #facc15;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(250, 204, 21, 0.25);
+        }
+        h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #facc15, #d97706, #ef4444);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.75rem;
+        }
+        .subhead {
+            font-size: 1.1rem;
+            color: #94a3b8;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+        .filter-hint {
+            text-align: center;
+            margin: 2rem 0 1.5rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .filter-tag {
+            background: #1e293b;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            color: #cbd5e1;
+            border: 1px solid #334155;
+        }
+
+        .champions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.8rem;
+            margin: 2rem 0 3rem;
+        }
+
+        .champion-card {
+            background: linear-gradient(145deg, #111827, #0f172a);
+            border-radius: 1.8rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid #2d3748;
+            box-shadow: 0 10px 20px -8px rgba(0, 0, 0, 0.5);
+        }
+        .champion-card:hover {
+            transform: translateY(-6px);
+            border-color: #facc15;
+            box-shadow: 0 20px 32px -12px rgba(250, 204, 21, 0.15);
+        }
+
+        .card-header {
+            padding: 1.2rem 1.5rem 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border-bottom: 1px solid #1e293b;
+        }
+        /* 英雄图片样式 */
+        .avatar-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 60px;
+            object-fit: cover;
+            background: linear-gradient(145deg, #facc15, #f59e0b);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+            border: 2px solid rgba(250, 204, 21, 0.6);
+            transition: transform 0.2s ease;
+        }
+        .avatar-img:hover {
+            transform: scale(1.05);
+        }
+        .champion-name {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #facc15;
+            letter-spacing: -0.3px;
+        }
+        .champion-title {
+            font-size: 0.7rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .card-body {
+            padding: 1.2rem 1.5rem 1.5rem;
+        }
+        .pros, .cons {
+            margin-bottom: 1.2rem;
+        }
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 0.6rem;
+        }
+        .pros .section-label {
+            color: #4ade80;
+        }
+        .cons .section-label {
+            color: #f87171;
+        }
+        .pros-list, .cons-list {
+            list-style: none;
+            padding-left: 0.25rem;
+        }
+        .pros-list li, .cons-list li {
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            line-height: 1.4;
+        }
+        .pros-list li::before {
+            content: "✓";
+            color: #4ade80;
+            font-weight: bold;
+        }
+        .cons-list li::before {
+            content: "✗";
+            color: #f87171;
+            font-weight: bold;
+        }
+        .role-tag {
+            display: inline-block;
+            background: #1e293b;
+            border-radius: 20px;
+            padding: 0.2rem 0.7rem;
+            font-size: 0.65rem;
+            font-weight: 500;
+            margin-top: 0.75rem;
+            color: #cbd5e6;
+            border-left: 2px solid #facc15;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #1e293b;
+            font-size: 0.75rem;
+            color: #5b6e8c;
+        }
+
+        @media (max-width: 700px) {
+            body { padding: 1rem; }
+            h1 { font-size: 2rem; }
+            .champions-grid { grid-template-columns: 1fr; gap: 1.2rem; }
+            .champion-name { font-size: 1.3rem; }
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .champion-card {
+            animation: fadeUp 0.4s ease forwards;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <div class="hero-badge">🏆 召唤师峡谷 · 单人路必修课 🏆</div>
+        <h1>全上路英雄图鉴 (含官方头像)</h1>
+        <div class="subhead">完整收录35+上路英雄 | 优劣剖析 | 单杀密码全掌握</div>
+        <div class="filter-hint">
+            <span class="filter-tag">⚔️ 战士型</span>
+            <span class="filter-tag">🛡️ 坦克型</span>
+            <span class="filter-tag">✨ 法师/AP</span>
+            <span class="filter-tag">🏹 射手/特殊</span>
+            <span class="filter-tag">🎯 包含约里克 · 厄加特 · 蛮王等全英雄</span>
+        </div>
+    </div>
+
+    <div class="champions-grid">
+        <!-- 1. 盖伦 -->
+        <div class="champion-card">
+            <div class="card-header">
+                <img class="avatar-img" src="https://game.gtimg.cn/images/lol/act/img/champion/Garen.png" alt="盖伦">
+                <div>
+                    <div class="champion-name">盖伦</div>
+                    <div class="champion-title">德玛西亚之力</div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="pros"><div class="section-label">✅ 优点</div><ul class="pros-list"><li>被动强大续航，赖线能力一流</li><li>W减伤+韧性，坦度极高</li><li>大招真实斩杀，对任何英雄都有威慑</li></ul></div>
+                <div class="cons"><div class="section-label">❌ 缺点</div><ul class="cons-list"><li>缺乏位移，容易被风筝</li><li>团战作用单一</li><li>面对真伤英雄W效果打折</li></ul></div>
+                <div class="role-tag">⚔️ 重装战士</div>
+            </div>
+        </div>
+        <!-- 2. 雷克顿 -->
+        <div class="champion-card"><div class="card-header"><img class="avatar-img" src="https://game.gtimg.cn/images/lol/act/img/champion/Renekton.png" alt="雷克顿"><div><div class="champion-name">雷克顿</div><div class="champion-title">荒漠屠夫</div></div></div><div class="card-body"><div class="pros"><div class="section-label">✅ 优点</div><ul class="pros-list"><li>前期线霸，红怒W稳定点控</li><li>两段E位移配合打野越塔强</li><li>中前期团战最强先手减员机器</li></ul></div><div class="cons"><div class="section-label">❌ 缺点</div><ul class="cons-list"><li>后期疲软，团战贡献下降</li><li>极度依赖怒气机制</li><li>被换线战术克制</li></ul></div><div class="role-tag">⚔️ 突进斗士</div></div></div>
+        <!-- 3. 菲奥娜 -->
+        <div class="champion-card"><div class="card-header"><img class="avatar-img" src="https://game.gtimg.cn/images/lol/act/img/champion/Fiora.png" alt="菲奥娜"><div><div class="champion-name">菲奥娜</div><div class="champion-title">无双剑姬</div></div></div><div class="card-body"><div class="pros"><div class="section-label">✅ 优点</div><ul class="pros-list"><li>单挑天花板，破绽真实伤害</li><li>W格挡一切控制，操作上限极高</li><li>单带线几乎无天敌</li></ul></div><div class="cons"><div class="section-label">❌ 缺点</div><ul class="cons-list"><li>团战画面感低，难以切后排</li><li>容错率低，逆风作用极小</li></ul></div><div class="role-tag">⚔️ 决斗大师</div></div></div>
+        <!-- 4. 墨菲特 -->
+        <div class="champion-card"><div class="card-header"><img class="avatar-img" src="https://game.gtimg.cn/images/lol/act/img/champion/Malphite.png" alt="墨菲特"><div><div class="champion-name">墨菲特</div><div class="champion-title">熔岩巨兽</div></div></div><div class="card-body"><div class="pros"><div class="section-label">✅ 优点</div><ul class="pros-list"><li>团战无解先手R</li><li>被动护盾+高护甲克制物理阵容</li><li>价格便宜，不依赖装备</li></ul></div><div class="cons"><div class="section-label">❌ 缺点</div><ul class="cons-list"><li>对线手短，容易被消耗</li><li>面对AP英雄吃力</li><li>大招真空期明显</li></ul></div><div class="role-tag">🛡️ 坦克</div></div></div>
+        <!-- 5. 贾克斯 -->
+        <div class="champion-card"><div class="card-header"><img class="avatar-img" src="https://game.gtimg.cn/images/lol/act/img/champion/Jax.png" alt="贾克斯"><div><div class="champion-name">贾克斯</div><div class="champion-title">武器大师</div></div></div><div class="card-body"><div class="pros"><div class="section-label">✅ 优点</div><ul class="pros-list"><li>后期单挑王，混伤输出</li><li>E免疫普攻，克制平A英雄</li><li>单带牵制能力强</li></ul></div><div class="cons"><div class="section-label">❌ 缺点</div><ul class="cons-list"><li>前期偏弱需要发育</li><li>团战吃进场时机</li><li>逆风难以发挥</li></ul></div><div class="role-tag">⚔️ 后期大核</div></div></div>
+        <!-- 6. 卡蜜尔 -->
+        <div class="champion-card"><div class="card-header"><img class="avatar-img" src="https://game.gtimg.cn/images/lol/act/img/champion/Camille.png" alt="卡蜜尔"><div><div class="champion-name">卡蜜尔</div><div class="champion-title">青钢影</div></div></div><div class="card-body"><div class="pros"><div class="section-label">✅ 优点</div><ul class="pros-list"><li>真实伤害+海克斯最后通牒</li><li>E技能超远位移支援强</li><li>定点开团克制无位移核心</li></ul></div><div class="cons"><div class="section-label">❌ 缺点</div><ul class="cons-list"><li>线上孱弱前期容易被压</li><li>非常吃团队资源倾斜</li><li>逆风很难翻身</li></ul></div><div class="role-tag">⚔️ 战术核心</div></div></div>
+        <!-- 7. 格温 -->
+        <div class="champion-card"><div class="card-header"><img class="avatar-img" src="https://game.gtimg.cn/images/lol/act/img/champion/Gwen.png" alt="格温"><div><div class="champion-name">格温</div><div class="champion-title">灵罗娃娃</div></div></div><div class="card-body"><div class="pros"><div class="section-label">✅ 优点</div><ul class="pros-list"><li>百分比魔法伤害，前排杀手</li><li>W不可选取团战生存强</li><li>后期最强AP战士</li></ul></div><div class="cons"><div class="section-label">❌ 缺点</div><ul class="cons-list"><li>前期强度低需发育</li><li>坦度偏低，怕集火</li><li>逆风局发挥有限</li></ul></div><div class="role-tag">✨ 法术战士</div></div></div>
+        <!-- 8. 纳尔 -->
+        <div class="champion-card"><div class="card-header"><img class="avatar-img" src="https://game.gtimg.cn/images/lol/act/img/champion/Neeko.png" alt="纳尔"><div><div class="champion-name">纳尔</div><div class="champion-title">迷失之牙</div></div></div><div class="card-body"><div class="pros"><div class="section-label">✅ 优点</div><ul class="pros-list"><li>远程压制近战，如来神掌致命</li><li>团战大型纳尔控制足</li><li>上路万金油</li></ul></div><div class="cons"><div class="section-label">❌ 缺点</div><ul class="cons-list"><li>怒气不可控，小纳尔脆</li><li>需要高熟练度控怒</li><li>变身前容易被强开</li></ul></div><div class="role-tag">🏹 变形战士</div></div></div>
+        <!-- 9. 内瑟斯 -->
+        <div class="champion-card"><div class="card-header"><img class="avatar-img" src="https://game.gtimg.cn/images/lol/act/img/champion/Nasus.png" alt="内瑟斯"><div><div class="champion-name">内瑟斯</div><div class="champion-title">沙漠死神</div></div></div><div class="card-body"><div class="pros"><div class="section-label">✅ 优点</div><ul class="pros-list"><li>Q无限成长，后期毁天灭地</li><li>W枯萎克制普攻流</li><li>后期坦度高</li></ul></div><div class="cons"><div class="section-label">❌ 缺点</div><ul class="cons-list"><li>前期极度弱势</li><li>成型过慢，依赖叠层</li><li>机动性差被风筝</li></ul></div><div class="role-tag">🛡️ 发育坦克</div></div></div>
+        <!-- 10. 兰博 -->
+        <div class="champion-card"><div class="card-header"><img class="avatar-img" src="https://game.gtimg.cn/images/lol/act/img/champion/Rumble.png" alt="兰博"><div><div class="champion-name">兰博</div><div class="champion-title">机械公敌</div></div></div><div class="card-body"><div class="pros"><div class="section-label">✅ 优点</div><ul class="pros-list"><li>大招分割战场，AOE恐怖</li><li>无消耗机制，温度控制好有额外效果</li><li>前期对线强势</li></ul></div><div class="cons"><div class="section-label">❌ 缺点</div><ul class="cons-list"><li>控温失误自沉默</li><li>面对长手法师无力</li><li>后期坦度不足</li></ul></div><div class="role-tag">✨ 法系重装</div></div></div>
+        <!-- 11. 慎 -->
+        <div class="champion-card"><div class="card-header"><img class="avatar-img" src="https://game.gtimg.cn/images/lol/act/img/champion/Shen.png" alt="慎"><div><div class="champion-name">慎</div><div class="champion-title">暮光之眼</div></div></div><div class="card-body"><div class="pros"><div class="section-label">✅ 优点</div><ul class="pros-list"><li>全球流大招，保护队友顶级</li><li>百分比伤害对拼不虚</li><li>剑阵克制普攻英雄</li></ul></div><div class="cons"><div class="section-label">❌ 缺点</div><ul class="cons-list"><li>清兵慢推线差</li><li>大招支援容易掉塔皮</li><li>缺少斩杀能力</li></ul></div><div class="role-tag">🛡️ 全球流</div></div></div>
+        <!-- 12. 奎桑提 -->
+        <div class="champion-card"><div class="card-header"><img class="avatar-img" src="https://game.gtimg.cn/images/lol/act/img/champion/KSante.png" alt="奎桑提"><div><div class="champion-name">奎桑提</div><div class="champion-title">纳祖芒荣耀</div></div></div><div class="card-body"><div class="pros"><div class="section-label">✅ 优点</div><ul class="pros-list"><li>全技能机制优越，能抗能打</li><li>开大后全能战士，斩杀线高</li><li>职业赛场常客</li></ul></div><div class="cons"><div class="section-label">❌ 缺点</div><ul class="cons-list"><li>操作难度极高</li><li>开大失去双抗容易被集火</li><li>面对长手被动</li></ul></div><div class="role-tag">🛡️ 坦克/战士</div></div></div>
+        <!-- 13. 德莱厄斯 -->
+        <div class="champion-card"><div class="card-header"><img class="avatar-img" src="https://game.gtimg.cn/images/lol/act/img/champion/Darius.png" alt="德莱厄斯"><div><div class="champion-name">德莱厄斯</div><div class="champion-title">诺克萨斯之手</div></div></div><div class="card-body"><div class="pros"><div class="section-label">✅ 优点</div><ul class="pros-list"><li>血怒机制触发后1v5可能</li><li>被动流血+大招斩杀压制力拉满</li><li>Q回血续航优秀</li></ul></div><div class="cons"><div class="section-label">❌ 缺点</div><ul class="cons-list"><li>短腿无位移，惧怕风筝</li><li>团战容易被集火秒杀</li><li>对线被压制会整场隐身</li></ul></div><div class="role-tag">⚔️ 重装战士</div></div></div>
+        <!-- 14. 奎因 -->
+        <div class="champion-card"><div class="card-header"><img class="avatar-img" src="https://game.gtimg.cn/images/lol/act/img/champion/Quinn.png" alt="奎因"><div><div class="champion-name">奎因</div><div class="champion-title">德玛西亚之翼</div></div></div><div class="card-body"><div class="pros"><div class="section-label">✅ 优点</div><ul class="pros-list"><li>长手打短手，压制绝大部分近战</li><li>大招高移速游走支援顶级</li><li>致盲克制普攻上单</li></ul></div><div class="cons"><div class="section-label">❌ 缺点</div><ul class="cons-list"><li>身板极脆，被贴脸容易阵亡</li><li>团队缺少前排，容错率低</li><li>后期团战环境苛刻</li></ul></div><div class="role-tag">🏹 射手压制者</div></div></div>
+        <!-- 15. 沃利贝尔 -->
+        <div class="champion-card"><div class="card-header"><img class="avatar-img" src="https://game.gtimg.cn/images/lol/act/img/champion/Volibear.png" alt="沃利贝尔"><div><div class="champion-name">沃利贝尔</div><div class="champion-title">不灭狂雷</div></div></div><div class="card-body"><div class="pros"><div class="section-label">✅ 优点</div><ul class="pros-list"><li>前期数值怪，对拼强</li><li>越塔能力出色，大招屏蔽防御塔</li><li>坦度高有恢复能力</li></ul></div><div class="cons"><div class="section-label">❌ 缺点</div><ul class="cons-list"><li>后期强度递减，被拉扯</li><li>笨重缺少主动位移</li><li>团战进场方式单一</li></ul></div><div class="role-tag">⚔️ 重装战士</div></div></div>
+        <!-- 16. 奥拉夫 -->
+        <div class="champion-card"><div class="card-header"><img class="avatar-img" src="https://game.gtimg.cn/images/lol/act/img/champion/Olaf.png" alt="奥拉夫"><div><div class="champion-name">奥拉夫</div><div class="champion-title">狂战士</div></div></div><div class="card-body"><div class="pros"><div class="section-label">✅ 优点</div><ul class="pros-list"><li>大招免控冲阵，威胁C位</li><li>Q减速粘人，前期强势</li><li>真实伤害+吸血站撸顶级</li></ul></div><div class="cons"><div class="section-label">❌ 缺点</div><ul class="cons-list"><li>后期被风筝严重</li><li>缺少硬控留人能力一般</li><li>逆风局无力</li></ul></div><div class="role-tag">⚔️ 狂战士</div></div></div>
+        <!-- 17. 蛮王 泰达米尔 -->
+        <div class="champion-card"><div class="card-header"><img class="avatar-img" src="https://game.gtimg.cn/images/lol/act/img/champion/Tryndamere.png" alt="泰达米尔"><div><div class="champion-name">泰达米尔</div><div class="champion-title">蛮族之王</div></div></div><div class="card-body"><div class="pros"><div class="section-label">✅ 优点</div><ul class="pros-list"><li>怒气暴击，一级对拼斩杀线高</li><li>Q回血赖线续航极强</li><li>大招5秒真男人切后排</li><li>E位移+穿墙单带牵制优秀</li></ul></div><div class="cons"><div class="section-label">❌ 缺点</div><ul class="cons-list"><li>极度依赖装备，逆风作用小</li><li>缺乏硬控，容易被风筝</li><li>大招结束后脆弱易死</li></ul></div><div class="role-tag">⚔️ 单带之王</div></div></div>
+        <!-- 18. 亚托克斯 剑魔 -->
+        <div class="champion-card"><div class="card-header"><img class="avatar-img" src="https://game.gtimg.cn/images/lol/act/img/champion/Aatrox.png" alt="亚托克斯"><div><div class="champion-name">亚托克斯</div><div class="champion-title">暗裔剑魔</div></div></div><div class="card-body"><div class="pros"><div class="section-label">✅ 优点</div><ul class="pros-list"><li>三段Q高额AOE，团战吸血机器</li><li>对线压制力强，容错率高</li><li>大招斩杀复活，战士常客</li></ul></div><div class="cons"><div class="section-label">❌ 缺点</div><ul class="cons-list"><li>技能易躲，被灵活英雄拉扯</li><li>后期伤害疲软，坦度不足</li><li>被重伤克制严重</li></ul></div><div class="role-tag">⚔️ 重型战士</div></div></div>
+        <!-- 19. 塞恩 -->
+        <div class="champion-card"><div class="card-header"><img class="avatar-img" src="https://game.gtimg.cn/images/lol/act/img/champion/Sion.png" alt="塞恩"><div><div class="champion-name">塞恩</div><div class="champion-title">亡灵战神</div></div></div><div class="card-body"><div class="pros"><div class="section-label">✅ 优点</div><ul class="pros-list"><li>送死流牵制，被动尸体作战</li><li>W无限成长血量，后期超肉</li><li>大招开车支援快，开团神技</li></ul></div><div class="cons"><div class="section-label">❌ 缺点</div><ul class="cons-list"><li>笨重，技能前摇长</li><li>前期易被风筝</li><li>大招撞墙白给</li></ul></div><div class="role-tag">🛡️ 送死流坦克</div></div></div>
+        <!-- 20. 俄洛伊 -->
+        <div class="champion-card"><div class="card-header"><img class="avatar-img" src="https://game.gtimg.cn/images/lol/act/img/champion/Illaoi.png" alt="俄洛伊"><div><div class="champion-name">俄洛伊</div><div class="champion-title">海兽祭司</div></div></div><div class="card-body"><div class="pros"><div class="section-label">✅ 优点</div><ul class="pros-list"><li>触手拍击伤害毁天灭地</li><li>对拼1v2，大招直接翻盘</li><li>线上压制极强</li></ul></div><div class="cons"><div class="section-label">❌ 缺点</div><ul class="cons-list"><li>没有触手废物</li><li>团战乏力依赖E命中</li><li>被风筝毫无办法</li></ul></div><div class="role-tag">⚔️ 阵地战神</div></div></div>
+        <!-- 21. 悟空 -->
+        <div class="champion-card"><div class="card-header"><img class="avatar-img" src="https://game.gtimg.cn/images/lol/act/img/champion/MonkeyKing.png" alt="悟空"><div><div class="champion-name">悟空</div><div class="champion-title">齐天大圣</div></div></div><div class="card-body"><div class="pros"><div class="section-label">✅ 优点</div><ul class="pros-list"><li>分身骗技能，灵活机动</li><li>团战大招群体击飞搅局</li><li>破甲配合AD输出高</li></ul></div><div class="cons"><div class="section-label">❌ 缺点</div><ul class="cons-list"><li>对线偏弱前期被压</li><li>身板脆开团易暴毙</li><li>伤害依赖装备</li></ul></div><div class="role-tag">⚔️ 战士/刺客</div></div></div>
+        <!-- 22. 凯南 -->
+        <div class="champion-card"><div class="card-header"><img class="avatar-img" src="https://game.gtimg.cn/images/lol/act/img/champion/Kennen.png" alt="凯南"><div><div class="champion-name">凯南</div><div class="champion-title">狂暴之心</div></div></div><div class="card-body"><div class="pros"><div class="section-label">✅ 优点</div><ul class="pros-list"><li>远程消耗，叠晕眩爆发</li><li>团战天雷AOE控制伤害</li><li>对线压制近战</li></ul></div><div class="cons"><div class="section-label">❌ 缺点</div><ul class="cons-list"><li>身板脆怕突进</li><li>逆风零作用</li><li>能量机制限制连招</li></ul></div><div class="role-tag">✨ 法术射手</div></div></div>
+        <!-- 23. 莫德凯撒 -->
+        <div class="champion-card"><div class="card-header"><img class="avatar-img" src="https://game.gtimg.cn/images/lol/act/img/champion/Mordekaiser.png" alt="莫德凯撒"><div><div class="champion-name">莫德凯撒</div><div class="champion-title">铁铠冥魂</div></div></div><div class="card-body"><div class="pros"><div class="section-label">✅ 优点</div><ul class="pros-list"><li>大招关小黑屋强制1v1</li><li>被动持续AOE站撸强</li><li>W护盾+回复续航无解</li></ul></div><div class="cons"><div class="section-label">❌ 缺点</div><ul class="cons-list"><li>极度笨重无位移</li><li>水银克制大招</li><li>团战被拉扯</li></ul></div><div class="role-tag">✨ 法坦单挑王</div></div></div>
+        <!-- 24. 锐雯 -->
+        <div class="champion-card"><div class="card-header"><img class="avatar-img" src="https://game.gtimg.cn/images/lol/act/img/champion/Riven.png" alt="锐雯"><div><div class="champion-name">锐雯</div><div class="champion-title">放逐之刃</div></div></div><div class="card-body"><div class="pros"><div class="section-label">✅ 优点</div><ul class="pros-list"><li>光速QA爆发，机动性极强</li><li>E护盾+位移拉扯顶级</li><li>团战AOE控制+斩杀</li></ul></div><div class="cons"><div class="section-label">❌ 缺点</div><ul class="cons-list"><li>容错率极低，操作苛刻</li><li>对线劣势难翻身</li><li>需要大量练习</li></ul></div><div class="role-tag">⚔️ 轻装战士</div></div></div>
+        <!-- 25. 波比 -->
+        <div class="champion-card"><div class="card-header"><img class="avatar-img" src="https://game.gtimg.cn/images/lol/act/img/champion/Poppy.png" alt="波比"><div><div class="champion-name">波比</div><div class="champion-title">圣锤之毅</div></div></div><div class="card-body"><div class="pros"><div class="section-label">✅ 优点</div><ul class="pros-list"><li>W克制所有突进英雄</li><li>大招锤飞多人，团战拆解强</li><li>被动护盾换血优秀</li></ul></div><div class="cons"><div class="section-label">❌ 缺点</div><ul class="cons-list"><li>伤害偏低，击杀弱</li><li>E需要墙体容错低</li><li>清线慢支援差</li></ul></div><div class="role-tag">🛡️ 反开团坦克</div></div></div>
+        <!-- 26. 克烈 -->
+        <div class="champion-card"><div class="card-header"><img class="avatar-img" src="https://game.gtimg.cn/images/lol/act/img/champion/Kled.png" alt="克烈"><div><div class="champion-name">克烈</div><div class="champion-title">暴怒骑士</div></div></div><div class="card-body"><div class="pros"><div class="section-label">✅ 优点</div><ul class="pros-list"><li>两条命，下马上马反杀神技</li><li>大招全体加速强开团</li><li>对线凶狠EQ爆发高</li></ul></div><div class="cons"><div class="section-label">❌ 缺点</div><ul class="cons-list"><li>下马极度脆弱</li><li>后期伤害不足依赖优势</li><li>手短容易被拉扯</li></ul></div><div class="role-tag">⚔️ 重装骑士</div></div></div>
+        <!-- 27. 乌迪尔 -->
+        <div class="champion-card"><div class="card-header"><img class="avatar-img" src="https://game.gtimg.cn/images/lol/act/img/champion/Udyr.png" alt="乌迪尔"><div><div class="champion-name">乌迪尔</div><div class="champion-title">兽灵行者</div></div></div><div class="card-body"><div class="pros"><div class="section-label">✅ 优点</div><ul class="pros-list"><li>跑图极快，觉醒Q爆发高</li><li>拍晕控制稳定坦度高</li><li>前期小团战猛</li></ul></div><div class="cons"><div class="section-label">❌ 缺点</div><ul class="cons-list"><li>手短容易被风筝</li><li>团战作用单一</li><li>后期超级兵</li></ul></div><div class="role-tag">⚔️ 跑酷战士</div></div></div>
+        <!-- 28. 约里克 (牧魂人) 新增 -->
+        <div class="champion-card"><div class="card-header"><img class="avatar-img" src="https://game.gtimg.cn/images/lol/act/img/champion/Yorick.png" alt="约里克"><div><div class="champion-name">约里克</div><div class="champion-title">牧魂人</div></div></div><div class="card-body"><div class="pros"><div class="section-label">✅ 优点</div><ul class="pros-list"><li>Q召唤雾行者续航推线优秀</li><li>坟墓机制满状态1v2不虚</li><li>大招室女单带拆塔顶级</li><li>W封锁走位克制无位移</li></ul></div><div class="cons"><div class="section-label">❌ 缺点</div><ul class="cons-list"><li>依赖坟墓，没小鬼战力减半</li><li>机动性差，害怕风筝突进</li><li>室女被杀战力下降</li><li>面对清线快英雄被压制</li></ul></div><div class="role-tag">⚔️ 召唤/单带王者</div></div></div>
+        <!-- 29. 厄加特 (首领之傲) 新增 -->
+        <div class="champion-card"><div class="card-header"><img class="avatar-img" src="https://game.gtimg.cn/images/lol/act/img/champion/Urgot.png" alt="厄加特"><div><div class="champion-name">厄加特</div><div class="champion-title">首领之傲</div></div></div><div class="card-body"><div class="pros"><div class="section-label">✅ 优点</div><ul class="pros-list"><li>被动百分比伤害打坦一流</li><li>W护盾+高频攻击站撸极强</li><li>E位移眩晕先手可逃生</li><li>大招斩杀+范围恐惧翻盘神技</li></ul></div><div class="cons"><div class="section-label">❌ 缺点</div><ul class="cons-list"><li>被动需走位调整，被近身输出打折</li><li>W开启减速自身易被风筝</li><li>大招弹道慢易被躲</li><li>前期手短对线长手难受</li></ul></div><div class="role-badge">🦀 重装射手/斩杀者</div></div></div>
+        <!-- 30. 雷克塞 上单 -->
+        <div class="champion-card"><div class="card-header"><img class="avatar-img" src="https://game.gtimg.cn/images/lol/act/img/champion/RekSai.png" alt="雷克塞"><div><div class="champion-name">雷克塞</div><div class="champion-title">虚空遁地兽</div></div></div><div class="card-body"><div class="pros"><div class="section-label">✅ 优点</div><ul class="pros-list"><li>隧道位移支援快</li><li>满怒E真实伤害爆发</li><li>前期统治力强</li></ul></div><div class="cons"><div class="section-label">❌ 缺点</div><ul class="cons-list"><li>后期能力极弱团战超级兵</li><li>身板脆进场融化</li><li>逆风无作用</li></ul></div><div class="role-tag">🌪️ 刺客战士</div></div></div>
+        <!-- 31. 杰斯 -->
+        <div class="champion-card"><div class="card-header"><img class="avatar-img" src="https://game.gtimg.cn/images/lol/act/img/champion/Jayce.png" alt="杰斯"><div><div class="champion-name">杰斯</div><div class="champion-title">未来守护者</div></div></div><div class="card-body"><div class="pros"><div class="section-label">✅ 优点</div><ul class="pros-list"><li>双形态远程压制近战</li><li>锤形态近战爆发一套秒</li><li>前期压制力天花板</li></ul></div><div class="cons"><div class="section-label">❌ 缺点</div><ul class="cons-list"><li>后期伤害疲软容错低</li><li>吃技能命中率</li><li>逆风翻身机会渺茫</li></ul></div><div class="role-tag">🏹 远程战士</div></div></div>
+        <!-- 32. 蒙多医生 -->
+        <div class="champion-card"><div class="card-header"><img class="avatar-img" src="https://game.gtimg.cn/images/lol/act/img/champion/DrMundo.png" alt="蒙多"><div><div class="champion-name">蒙多</div><div class="champion-title">祖安狂人</div></div></div><div class="card-body"><div class="pros"><div class="section-label">✅ 优点</div><ul class="pros-list"><li>超强回复，被动免疫首次定身</li><li>E加攻击力菜刀poke不低</li><li>后期肉到令人发指</li></ul></div><div class="cons"><div class="section-label">❌ 缺点</div><ul class="cons-list"><li>前期弱，怕重伤</li><li>缺乏硬控，无法保护后排</li><li>位移全无被风筝</li></ul></div><div class="role-tag">🛡️ 纯坦克</div></div></div>
+        <!-- 33. 潘森 -->
+        <div class="champion-card"><div class="card-header"><img class="avatar-img" src="https://game.gtimg.cn/images/lol/act/img/champion/Pantheon.png" alt="潘森"><div><div class="champion-name">潘森</div><div class="champion-title">战争之王</div></div></div><div class="card-body"><div class="pros"><div class="section-label">✅ 优点</div><ul class="pros-list"><li>强化W三环爆发，斩杀高</li><li>E免疫正面伤害越塔神技</li><li>大招半图支援节奏发动机</li></ul></div><div class="cons"><div class="section-label">❌ 缺点</div><ul class="cons-list"><li>后期超级兵伤害不够</li><li>身板脆手短，被拉扯</li><li>极度依赖优势结束比赛</li></ul></div><div class="role-tag">⚔️ 节奏英雄</div></div></div>
+    </div>
+
+    <div class="footer">
+        <p>🎮 数据涵盖当前版本主流上路英雄，包含约里克、厄加特、蛮王等35+英雄 | 优劣势基于实战高分段理解</p>
+        <p style="margin-top: 6px;">⚡ 英雄头像来源于官方CDN，每张卡片展示英雄原画圆形头像 | 上路博弈，细节定成败</p>
+        <p style="margin-top: 12px; opacity: 0.6;">英雄联盟 League of Legends &nbsp;|&nbsp; 上路全英雄图鉴</p>
+    </div>
+</div>
+</body>
+</html>
